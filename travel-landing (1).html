@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORIZONTE — Студия Путешествий</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --ink:    #0E1117;
+  --ink2:   #1C2130;
+  --slate:  #3A4459;
+  --mist:   #8892A4;
+  --silver: #C8D0DC;
+  --fog:    #EEF1F6;
+  --white:  #F8FAFC;
+  --accent: #4F8EF7;
+  --accent2:#2563EB;
+  --teal:   #0FA37F;
+  --amber:  #E8A020;
+  --rose:   #E05260;
+  --radius: 6px;
+  --ease:   cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ---- EYEBROW ---- */
+.eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--accent);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.eyebrow::before {
+  content: ''; display: block; width: 24px; height: 1.5px;
+  background: var(--accent); border-radius: 2px; flex-shrink: 0;
+}
+
+/* ---- NAV ---- */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.4s var(--ease), padding 0.4s var(--ease);
+}
+#navbar.scrolled {
+  background: rgba(14,17,23,0.94);
+  backdrop-filter: blur(16px);
+  padding: 14px 60px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; letter-spacing: 2px;
+  color: #fff; text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.6);
+  text-decoration: none; transition: color 0.3s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-btn {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: #fff;
+  background: var(--accent2); padding: 10px 24px;
+  text-decoration: none; border-radius: var(--radius);
+  transition: background 0.3s;
+}
+.nav-btn:hover { background: var(--accent); }
+
+/* ---- HERO ---- */
+#hero {
+  min-height: 100vh;
+  background: var(--ink);
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; padding: 140px 60px 80px; gap: 60px;
+}
+.hero-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('https://i.imgur.com/mdVFuL3.png');
+  background-size: cover; background-position: center;
+  opacity: 0.18;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(14,17,23,0.92) 40%, rgba(14,17,23,0.5) 100%);
+}
+
+.hero-left { position: relative; z-index: 2; }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(46px, 5.5vw, 78px);
+  font-weight: 700; color: #fff;
+  line-height: 1.08; margin: 22px 0 24px; letter-spacing: -1.5px;
+}
+.hero-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+.hero-desc {
+  font-size: 15px; font-weight: 300; line-height: 1.85;
+  color: rgba(255,255,255,0.5); max-width: 420px; margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--ink);
+  background: #fff; padding: 14px 32px;
+  text-decoration: none; border-radius: var(--radius);
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+.btn-primary:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+.btn-outline {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.65);
+  border: 1.5px solid rgba(255,255,255,0.2); padding: 13px 28px;
+  text-decoration: none; border-radius: var(--radius);
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 56px;
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700; color: #fff;
+  display: block; line-height: 1; margin-bottom: 5px;
+}
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 10px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mist); }
+
+/* Hero right — photo collage */
+.hero-right {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.hero-photo {
+  border-radius: 14px; overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.35s var(--ease);
+}
+.hero-photo:hover { transform: translateY(-4px); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-photo.tall { grid-row: span 2; }
+.hero-photo .hc-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,17,23,0.75) 0%, transparent 55%);
+}
+.hc-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 16px 18px; z-index: 2;
+}
+.hc-region {
+  font-size: 9px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 3px; display: block;
+}
+.hc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700; color: #fff; line-height: 1.2;
+}
+
+/* scroll hint */
+.hero-scroll {
+  position: absolute; bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 5;
+}
+.hero-scroll span {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.scroll-dot {
+  width: 1.5px; height: 40px;
+  background: linear-gradient(to bottom, rgba(79,142,247,0.8), transparent);
+  border-radius: 2px; animation: pulse-line 2s ease-in-out infinite;
+}
+@keyframes pulse-line {
+  0%,100% { opacity:1; transform:scaleY(1); }
+  50%      { opacity:0.3; transform:scaleY(0.5); }
+}
+
+/* ---- SECTION COMMON ---- */
+.sec-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 50px); font-weight: 700;
+  letter-spacing: -0.8px; margin-top: 12px; line-height: 1.1;
+}
+.sec-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+.sec-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 52px; flex-wrap: wrap; gap: 20px;
+}
+.all-link {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--accent);
+  text-decoration: none; display: flex; align-items: center; gap: 8px;
+  white-space: nowrap; padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--accent); transition: opacity 0.3s;
+}
+.all-link:hover { opacity: 0.65; }
+.all-link::after { content: '→'; }
+
+/* ---- DESTINATIONS ---- */
+#destinations { padding: 110px 60px; background: var(--fog); }
+
+.dest-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 14px;
+}
+.dest-tile {
+  border-radius: 16px; overflow: hidden; position: relative;
+  background: var(--ink2);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.dest-tile:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(14,17,23,0.2); }
+.dest-tile:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+.dest-tile:nth-child(2) { grid-column: span 7; }
+.dest-tile:nth-child(3) { grid-column: span 3; }
+.dest-tile:nth-child(4) { grid-column: span 4; }
+
+.tile-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.5s ease;
+}
+.tile-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dest-tile:hover .tile-bg { transform: scale(1.04); }
+.tile-ov {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,17,23,0.88) 0%, rgba(14,17,23,0.2) 55%, transparent 100%);
+}
+.tile-badge {
+  position: absolute; top: 16px; left: 16px;
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 9px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; z-index: 2;
+}
+.badge-hot  { background: var(--rose);  color: #fff; }
+.badge-new  { background: var(--teal);  color: #fff; }
+.badge-top  { background: var(--amber); color: var(--ink); }
+.tile-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 22px; z-index: 2; }
+.tile-region {
+  font-size: 10px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.5);
+  margin-bottom: 5px; display: block;
+}
+.tile-name {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  color: #fff; margin-bottom: 8px; line-height: 1.15;
+}
+.dest-tile:nth-child(1) .tile-name { font-size: 32px; }
+.dest-tile:nth-child(2) .tile-name { font-size: 24px; }
+.dest-tile:nth-child(3) .tile-name,
+.dest-tile:nth-child(4) .tile-name  { font-size: 19px; }
+.tile-meta { display: flex; align-items: center; gap: 10px; font-size: 11px; color: rgba(255,255,255,0.4); }
+.tile-price { color: var(--amber); font-weight: 500; }
+.tile-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+
+/* ---- ABOUT ---- */
+#about {
+  padding: 120px 60px; background: var(--ink);
+  position: relative; overflow: hidden;
+}
+.about-glow {
+  position: absolute; width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,142,247,0.07) 0%, transparent 70%);
+  top: -160px; right: -80px; pointer-events: none;
+}
+.about-inner {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 80px; align-items: center; position: relative; z-index: 2;
+}
+.about-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 16px; overflow: hidden; }
+.metric-cell {
+  background: var(--ink2); padding: 36px 30px;
+  position: relative; overflow: hidden;
+  transition: background 0.35s var(--ease);
+}
+.metric-cell:hover { background: #222a3e; }
+.metric-cell::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  background: var(--accent); transform: scaleY(0); transform-origin: top;
+  transition: transform 0.35s var(--ease);
+}
+.metric-cell:hover::before { transform: scaleY(1); }
+.metric-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 7px;
+}
+.metric-num sup { font-size: 20px; color: var(--accent); vertical-align: super; }
+.metric-label { font-size: 11px; font-weight: 400; letter-spacing: 1px; color: var(--mist); }
+
+.about-text .eyebrow { margin-bottom: 20px; }
+.about-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.5vw, 44px); color: #fff;
+  margin-bottom: 24px; letter-spacing: -0.5px; line-height: 1.1;
+}
+.about-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+.about-lead {
+  font-size: 15px; font-weight: 300; line-height: 1.9;
+  color: rgba(255,255,255,0.45); margin-bottom: 40px;
+}
+.pillars { display: flex; flex-direction: column; }
+.pillar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: padding-left 0.3s var(--ease); cursor: default;
+}
+.pillar:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+.pillar:hover { padding-left: 10px; }
+.pillar-name {
+  font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400;
+  color: rgba(255,255,255,0.65); transition: color 0.3s;
+}
+.pillar:hover .pillar-name { color: #fff; }
+.pillar-idx { font-size: 10px; font-weight: 400; letter-spacing: 2px; color: var(--accent); }
+
+/* ---- SERVICES ---- */
+#services { padding: 120px 60px; background: var(--white); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.svc-card {
+  padding: 40px 32px; border: 1.5px solid var(--silver);
+  border-radius: 14px; position: relative; overflow: hidden; background: var(--white);
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.svc-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 16px 44px rgba(79,142,247,0.1); }
+.svc-icon {
+  width: 48px; height: 48px; border-radius: 10px; background: var(--fog);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px; color: var(--accent);
+  transition: background 0.3s, color 0.3s;
+}
+.svc-card:hover .svc-icon { background: var(--accent); color: #fff; }
+.svc-num {
+  position: absolute; top: 26px; right: 26px;
+  font-family: 'Playfair Display', serif;
+  font-size: 50px; font-weight: 700; color: var(--fog); line-height: 1;
+  pointer-events: none; user-select: none; transition: color 0.3s;
+}
+.svc-card:hover .svc-num { color: rgba(79,142,247,0.06); }
+.svc-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+.svc-desc { font-size: 13px; font-weight: 300; line-height: 1.9; color: var(--mist); margin-bottom: 24px; }
+.svc-link {
+  font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; transition: gap 0.3s;
+}
+.svc-link:hover { gap: 13px; }
+.svc-link::after { content: '→'; font-size: 13px; }
+
+/* ---- GALLERY (new section with the 4 images) ---- */
+#gallery { padding: 110px 60px; background: var(--fog); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 300px 300px;
+  gap: 14px;
+  margin-top: 52px;
+}
+.gallery-item {
+  border-radius: 16px; overflow: hidden; position: relative;
+  transition: transform 0.4s var(--ease);
+}
+.gallery-item:hover { transform: scale(1.01); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-item:first-child { grid-row: span 2; }
+
+/* ---- TESTIMONIALS ---- */
+#testimonials { padding: 120px 60px; background: var(--white); }
+.testi-layout { display: grid; grid-template-columns: 300px 1fr; gap: 70px; align-items: start; }
+.testi-intro { padding-top: 48px; }
+.testi-intro .eyebrow { margin-bottom: 16px; }
+.testi-intro .sec-heading { font-size: clamp(26px, 3vw, 40px); margin-bottom: 20px; }
+.testi-intro p { font-size: 14px; font-weight: 300; line-height: 1.9; color: var(--mist); margin-bottom: 32px; }
+.rating-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--slate); }
+.stars-big { color: var(--amber); font-size: 18px; letter-spacing: 2px; }
+.testi-cards { display: flex; flex-direction: column; gap: 18px; }
+.testi-card {
+  background: var(--fog); border-radius: 14px; padding: 30px;
+  border: 1.5px solid var(--silver);
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+.testi-card:hover { border-color: var(--accent); box-shadow: 0 6px 24px rgba(79,142,247,0.08); }
+.testi-card.featured { background: var(--ink); border-color: var(--ink); }
+.testi-card.featured .testi-body  { color: rgba(255,255,255,0.6); }
+.testi-card.featured .testi-name  { color: #fff; }
+.testi-card.featured .testi-trip  { color: var(--mist); }
+.testi-card.featured .tc-stars    { color: var(--amber); }
+.testi-card.featured .q-mark      { color: rgba(79,142,247,0.3); }
+.q-mark {
+  font-family: 'Playfair Display', serif; font-size: 46px; line-height: 0.7;
+  color: var(--silver); display: block; margin-bottom: 12px; user-select: none;
+}
+.testi-body { font-size: 14px; font-weight: 300; line-height: 1.85; color: var(--slate); margin-bottom: 22px; font-style: italic; }
+.testi-footer-row { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.av-blue  { background: linear-gradient(135deg,#4F8EF7,#2563EB); }
+.av-teal  { background: linear-gradient(135deg,#0FA37F,#057A5A); }
+.av-amber { background: linear-gradient(135deg,#E8A020,#B87010); }
+.testi-name { font-size: 13px; font-weight: 500; }
+.testi-trip { font-size: 10px; letter-spacing: 1px; color: var(--mist); margin-top: 2px; }
+.tc-stars   { margin-left: auto; color: var(--amber); font-size: 13px; letter-spacing: 1px; }
+
+/* ---- CTA ---- */
+#contact { padding: 130px 60px; background: var(--ink2); position: relative; overflow: hidden; }
+.contact-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(79,142,247,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-inner { max-width: 640px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+.eyebrow-center {
+  font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); display: inline-flex; align-items: center; gap: 10px;
+  justify-content: center; margin-bottom: 22px;
+}
+.eyebrow-center::before,
+.eyebrow-center::after {
+  content: ''; display: block; width: 22px; height: 1.5px;
+  background: var(--accent); border-radius: 2px; flex-shrink: 0;
+}
+.cta-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 60px); font-weight: 700; color: #fff;
+  margin-bottom: 18px; letter-spacing: -1px; line-height: 1.1;
+}
+.cta-heading em { font-style: italic; color: var(--accent); font-weight: 400; }
+.cta-sub { font-size: 14px; font-weight: 300; line-height: 1.85; color: rgba(255,255,255,0.4); margin-bottom: 44px; }
+.cta-form {
+  display: flex; max-width: 480px; margin: 0 auto 14px;
+  border-radius: var(--radius); overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  transition: border-color 0.3s;
+}
+.cta-form:focus-within { border-color: var(--accent); }
+.cta-input {
+  flex: 1; min-width: 0; background: rgba(255,255,255,0.05);
+  border: none; outline: none; color: #fff; padding: 16px 20px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 300;
+}
+.cta-input::placeholder { color: rgba(255,255,255,0.25); }
+.cta-btn {
+  background: var(--accent2); color: #fff; border: none; padding: 16px 26px;
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; cursor: pointer; white-space: nowrap;
+  transition: background 0.3s;
+}
+.cta-btn:hover { background: var(--accent); }
+.cta-btn:disabled { background: var(--teal); cursor: default; }
+.cta-note { font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,0.2); }
+.cta-success {
+  display: none; font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--teal); margin-top: 14px; font-style: italic;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--ink); padding: 40px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700; letter-spacing: 2px; color: #fff; text-decoration: none;
+}
+.footer-logo span { color: var(--accent); }
+.footer-nav { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+.footer-nav a {
+  font-size: 10px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.3s;
+}
+.footer-nav a:hover { color: rgba(255,255,255,0.7); }
+.footer-copy { font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,0.18); }
+
+/* ---- SCROLL REVEAL ---- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; } .d5 { transition-delay: 0.5s; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1100px) {
+  #hero { grid-template-columns: 1fr; padding: 120px 40px 80px; }
+  .hero-right { display: none; }
+  .about-inner { grid-template-columns: 1fr; gap: 50px; }
+  .testi-layout { grid-template-columns: 1fr; gap: 32px; }
+  .testi-intro { padding-top: 0; }
+  .dest-bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .dest-tile:nth-child(1) { grid-column: span 2; grid-row: span 1; min-height: 260px; }
+  .dest-tile:nth-child(2) { grid-column: span 2; }
+  .dest-tile:nth-child(3), .dest-tile:nth-child(4) { grid-column: span 1; min-height: 220px; }
+  .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .gallery-item { height: 240px; }
+  .gallery-item:first-child { grid-row: span 1; }
+}
+@media (max-width: 768px) {
+  #navbar { padding: 16px 24px; }
+  #navbar.scrolled { padding: 12px 24px; }
+  .nav-links, .nav-btn { display: none; }
+  #hero { padding: 100px 24px 60px; }
+  #destinations, #about, #services, #gallery, #testimonials, #contact { padding: 64px 24px; }
+  .sec-header { flex-direction: column; align-items: flex-start; }
+  .services-grid { grid-template-columns: 1fr; }
+  .about-metrics { grid-template-columns: 1fr 1fr; }
+  .dest-bento { grid-template-columns: 1fr; }
+  .dest-tile:nth-child(1),.dest-tile:nth-child(2),
+  .dest-tile:nth-child(3),.dest-tile:nth-child(4) { grid-column: span 1; grid-row: span 1; min-height: 210px; }
+  footer { flex-direction: column; align-items: center; text-align: center; padding: 28px 24px; }
+  .hero-stats { gap: 16px; }
+  .cta-form { flex-direction: column; overflow: visible; border: none; }
+  .cta-input { border: 1.5px solid rgba(255,255,255,0.15); border-radius: var(--radius); margin-bottom: 8px; }
+  .cta-btn { border-radius: var(--radius); width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Главное меню">
+  <a href="#hero" class="nav-logo">HORIZ<span>O</span>NTE</a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Направления</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#testimonials">Отзывы</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Консультация</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Главный баннер">
+  <div class="hero-bg-img" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-left">
+    <p class="eyebrow">Студия путешествий</p>
+    <h1 class="hero-title">Мир без<br><em>горизонта</em></h1>
+    <p class="hero-desc">
+      Мы создаём путешествия, которые меняют взгляд на жизнь. Каждый маршрут — уникальная история, написанная лично для вас.
+    </p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn-primary">Открыть маршруты</a>
+      <a href="#about" class="btn-outline">Узнать о нас</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">12<span>+</span></span>
+        <span class="stat-label">Лет опыта</span>
+      </div>
+      <div>
+        <span class="stat-num">68</span>
+        <span class="stat-label">Стран</span>
+      </div>
+      <div>
+        <span class="stat-num">4200</span>
+        <span class="stat-label">Путешественников</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right photo collage -->
+  <div class="hero-right" aria-hidden="true">
+    <div class="hero-photo tall">
+      <img src="https://i.imgur.com/mdVFuL3.png" alt="Путешествие">
+      <div class="hc-overlay"></div>
+      <div class="hc-content">
+        <span class="hc-region">Азия · Япония</span>
+        <div class="hc-name">Киото</div>
+      </div>
+    </div>
+    <div class="hero-photo" style="min-height:180px;">
+      <img src="https://i.imgur.com/VQn0BL5.jpeg" alt="Сафари">
+      <div class="hc-overlay"></div>
+      <div class="hc-content">
+        <span class="hc-region">Африка · Кения</span>
+        <div class="hc-name">Сафари</div>
+      </div>
+    </div>
+    <div class="hero-photo" style="min-height:180px;">
+      <img src="https://i.imgur.com/WOq361P.png" alt="Природа">
+      <div class="hc-overlay"></div>
+      <div class="hc-content">
+        <span class="hc-region">Европа · Исландия</span>
+        <div class="hc-name">Северное сияние</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-dot"></div>
+    <span>Листайте</span>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" aria-label="Направления">
+  <div class="sec-header">
+    <div>
+      <p class="eyebrow">Избранное</p>
+      <h2 class="sec-heading">Наши <em>направления</em></h2>
+    </div>
+    <a href="#contact" class="all-link">Все маршруты</a>
+  </div>
+
+  <div class="dest-bento">
+    <!-- 1 — tall, real image -->
+    <div class="dest-tile reveal">
+      <div class="tile-bg"><img src="https://i.imgur.com/mdVFuL3.png" alt="Киото"></div>
+      <div class="tile-ov"></div>
+      <div class="tile-badge badge-hot">Хит сезона</div>
+      <div class="tile-content">
+        <span class="tile-region">Азия · Япония</span>
+        <h3 class="tile-name">Киото &amp; Токио</h3>
+        <div class="tile-meta">
+          <span>14 дней</span><span class="tile-dot"></span>
+          <span class="tile-price">от $3 200</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 — wide -->
+    <div class="dest-tile reveal d1">
+      <div class="tile-bg"><img src="https://i.imgur.com/VQn0BL5.jpeg" alt="Сафари"></div>
+      <div class="tile-ov"></div>
+      <div class="tile-badge badge-top">Популярно</div>
+      <div class="tile-content">
+        <span class="tile-region">Африка · Кения</span>
+        <h3 class="tile-name">Масаи-Мара Сафари</h3>
+        <div class="tile-meta">
+          <span>10 дней</span><span class="tile-dot"></span>
+          <span class="tile-price">от $4 800</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="dest-tile reveal d2">
+      <div class="tile-bg"><img src="https://i.imgur.com/WOq361P.png" alt="Природа"></div>
+      <div class="tile-ov"></div>
+      <div class="tile-content">
+        <span class="tile-region">Европа · Греция</span>
+        <h3 class="tile-name">Санторини</h3>
+        <div class="tile-meta">
+          <span>8 дней</span><span class="tile-dot"></span>
+          <span class="tile-price">от $2 100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="dest-tile reveal d3">
+      <div class="tile-bg"><img src="https://i.imgur.com/eNwL3s0.png" alt="Путешествие"></div>
+      <div class="tile-ov"></div>
+      <div class="tile-badge badge-new">Новинка</div>
+      <div class="tile-content">
+        <span class="tile-region">Европа · Исландия</span>
+        <h3 class="tile-name">Северное сияние</h3>
+        <div class="tile-meta">
+          <span>7 дней</span><span class="tile-dot"></span>
+          <span class="tile-price">от $2 900</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-label="О нас">
+  <div class="about-glow" aria-hidden="true"></div>
+  <div class="about-inner">
+    <div class="about-metrics reveal">
+      <div class="metric-cell">
+        <div class="metric-num">12<sup>+</sup></div>
+        <div class="metric-label">Лет на рынке</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">68</div>
+        <div class="metric-label">Стран мира</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">4<sup>k</sup></div>
+        <div class="metric-label">Путешественников</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">99<sup>%</sup></div>
+        <div class="metric-label">Довольных клиентов</div>
+      </div>
+    </div>
+    <div class="about-text reveal d2">
+      <p class="eyebrow">Кто мы</p>
+      <h2 class="about-heading">Искусство <em>открывать</em> мир</h2>
+      <p class="about-lead">
+        Мы не просто планируем маршруты — мы создаём моменты, которые становятся частью вашей жизни. Каждое путешествие рождается из разговора: мы слушаем ваши мечты и воплощаем их в реальность.
+      </p>
+      <div class="pillars">
+        <div class="pillar"><span class="pillar-name">Персональный подход</span><span class="pillar-idx">01</span></div>
+        <div class="pillar"><span class="pillar-name">Редкие маршруты</span><span class="pillar-idx">02</span></div>
+        <div class="pillar"><span class="pillar-name">Поддержка 24&thinsp;/&thinsp;7</span><span class="pillar-idx">03</span></div>
+        <div class="pillar"><span class="pillar-name">Ответственный туризм</span><span class="pillar-idx">04</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" aria-label="Услуги">
+  <div class="sec-header">
+    <div>
+      <p class="eyebrow">Что мы предлагаем</p>
+      <h2 class="sec-heading">Наши <em>услуги</em></h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="svc-num">01</div>
+      <h3 class="svc-name">Индивидуальные туры</h3>
+      <p class="svc-desc">Маршрут, созданный лично для вас — с учётом интересов, бюджета и ритма жизни. Никаких шаблонных туров.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+    <div class="svc-card reveal d1">
+      <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div class="svc-num">02</div>
+      <h3 class="svc-name">Экспедиции</h3>
+      <p class="svc-desc">Антарктида, Амазония, Гималаи — для тех, кто хочет большего. Маршруты в самые труднодоступные уголки планеты.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+    <div class="svc-card reveal d2">
+      <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <div class="svc-num">03</div>
+      <h3 class="svc-name">Медовый месяц</h3>
+      <p class="svc-desc">Романтические маршруты для двоих. Мальдивы, Тоскана, Бали — мы создаём незабываемые начала совместной жизни.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+    <div class="svc-card reveal d3">
+      <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="svc-num">04</div>
+      <h3 class="svc-name">Корпоративные поездки</h3>
+      <p class="svc-desc">Team-building, конференции, инсентив-туры. Организуем групповые путешествия, которые объединяют команды.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+    <div class="svc-card reveal d4">
+      <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+      <div class="svc-num">05</div>
+      <h3 class="svc-name">Трансфер и визы</h3>
+      <p class="svc-desc">Полное сопровождение: от оформления документов до встречи в аэропорту. Вы только наслаждаетесь поездкой.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+    <div class="svc-card reveal d5">
+      <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div class="svc-num">06</div>
+      <h3 class="svc-name">VIP-сервис</h3>
+      <p class="svc-desc">Частные яхты, суперкары, закрытые рестораны — для тех, кто привык к лучшему. Без компромиссов.</p>
+      <a href="#contact" class="svc-link">Заказать</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" aria-label="Галерея">
+  <div class="sec-header">
+    <div>
+      <p class="eyebrow">Вдохновение</p>
+      <h2 class="sec-heading">Мир в <em>кадре</em></h2>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://i.imgur.com/eNwL3s0.png" alt="Путешествие">
+    </div>
+    <div class="gallery-item reveal d1">
+      <img src="https://i.imgur.com/WOq361P.png" alt="Природа">
+    </div>
+    <div class="gallery-item reveal d2">
+      <img src="https://i.imgur.com/VQn0BL5.jpeg" alt="Сафари">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" aria-label="Отзывы">
+  <div class="testi-layout">
+    <div class="testi-intro reveal">
+      <p class="eyebrow">Отзывы</p>
+      <h2 class="sec-heading">Что говорят наши <em>путешественники</em></h2>
+      <p>За 12 лет работы мы помогли тысячам людей открыть мир заново. Вот что они говорят о своих путешествиях с нами.</p>
+      <div class="rating-row">
+        <span class="stars-big" aria-label="5 звёзд">★★★★★</span>
+        <span>4.98 из 5 — 840+ отзывов</span>
+      </div>
+    </div>
+    <div class="testi-cards">
+      <article class="testi-card reveal d1">
+        <span class="q-mark">"</span>
+        <p class="testi-body">Поездка в Патагонию оказалась именно тем, о чём я мечтала десять лет. Horizonte придумали маршрут, который удивлял каждый день — каждый, без исключения.</p>
+        <div class="testi-footer-row">
+          <div class="avatar av-blue">А</div>
+          <div><div class="testi-name">Анна Петрова</div><div class="testi-trip">Патагония · 18 дней</div></div>
+          <div class="tc-stars">★★★★★</div>
+        </div>
+      </article>
+      <article class="testi-card featured reveal d2">
+        <span class="q-mark">"</span>
+        <p class="testi-body">Организовали наш медовый месяц на Мальдивах идеально. Каждая деталь была продумана — от трансфера на гидроплане до ужина прямо на пляже.</p>
+        <div class="testi-footer-row">
+          <div class="avatar av-teal">М</div>
+          <div><div class="testi-name">Михаил и Соня</div><div class="testi-trip">Мальдивы · 12 дней</div></div>
+          <div class="tc-stars">★★★★★</div>
+        </div>
+      </article>
+      <article class="testi-card reveal d3">
+        <span class="q-mark">"</span>
+        <p class="testi-body">Не ожидал, что Исландия так сильно изменит моё восприятие мира. Северное сияние, горячие источники, тишина ледников. Невозможно забыть.</p>
+        <div class="testi-footer-row">
+          <div class="avatar av-amber">Д</div>
+          <div><div class="testi-name">Дмитрий Ким</div><div class="testi-trip">Исландия · 8 дней</div></div>
+          <div class="tc-stars">★★★★★</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" aria-label="Контакты">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="contact-inner">
+    <p class="eyebrow-center">Начните сегодня</p>
+    <h2 class="cta-heading">Ваше <em>следующее</em> путешествие</h2>
+    <p class="cta-sub">Оставьте email — и наш менеджер свяжется с вами в течение 24 часов, чтобы обсудить вашу мечту и предложить персональный маршрут.</p>
+    <div class="cta-form" id="ctaForm">
+      <input type="email" id="ctaEmail" name="email" autocomplete="email"
+        class="cta-input" placeholder="Ваш электронный адрес" aria-label="Электронный адрес" required>
+      <button type="button" class="cta-btn" id="ctaBtn" onclick="handleSubmit()">Написать нам</button>
+    </div>
+    <p class="cta-success" id="ctaSuccess">Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+    <p class="cta-note">Без спама. Только о путешествиях.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#hero" class="footer-logo">HORIZ<span>O</span>NTE</a>
+  <ul class="footer-nav">
+    <li><a href="#destinations">Направления</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#testimonials">Отзывы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Horizonte</span>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', function () {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(function (el) { revealObs.observe(el); });
+
+function handleSubmit() {
+  var input   = document.getElementById('ctaEmail');
+  var btn     = document.getElementById('ctaBtn');
+  var form    = document.getElementById('ctaForm');
+  var success = document.getElementById('ctaSuccess');
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  input.style.borderColor = '';
+  if (!emailRe.test(input.value.trim())) {
+    input.style.borderColor = '#E05260';
+    input.focus(); return;
+  }
+  btn.disabled = true; btn.textContent = 'Отправлено ✓';
+  btn.style.background = '#0FA37F';
+  form.style.display   = 'none';
+  success.style.display = 'block';
+  input.value = '';
+}
+</script>
+</body>
+</html>
